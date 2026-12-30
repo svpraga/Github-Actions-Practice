@@ -29,7 +29,7 @@ jobs:
 
     strategy:
       # Try BOTH values during the demo — the difference is dramatic.
-      fail-fast: false
+      fail-fast: true
 
       # Only 2 of the 4 jobs run at a time. Watch the graph: two start,
       # two sit in "Queued" until a slot frees up.
