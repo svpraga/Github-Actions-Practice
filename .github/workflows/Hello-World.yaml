@@ -1,24 +1,39 @@
-# 01 - Hello World
-# The smallest possible workflow. Learn the 5 building blocks:
-#   name  -> the workflow's display name in the Actions tab
-#   on    -> the EVENT that triggers the workflow
-#   jobs  -> a workflow has one or more jobs (they run in parallel by default)
-#   runs-on -> which runner (virtual machine) the job runs on
-#   steps -> the ordered list of commands inside a job
+# 12 - Environment variables and their THREE scopes
+# You can define custom variables with `env:` at three levels.
+# Inner scopes OVERRIDE outer scopes (step > job > workflow).
+# Read them in shell as $NAME, or in expressions as ${{ env.NAME }}.
 
-name: 01 - Hello World
+name: 12 - Env Scopes
 
-on: workflow_dispatch   # "Run workflow" button in the Actions tab (manual trigger)
+on: workflow_dispatch
+
+env:
+  NAME: Mithran
 
 jobs:
-  say-hello:                     # <- job id (you choose this name)
-    runs-on: ubuntu-latest       # <- GitHub-hosted Linux runner
+  job1:
+    runs-on: ubuntu-latest
+    env:
+      NAME: Munna
     steps:
-      - name: Print a greeting
-        run: echo "Hello, GitHub Actions! 👋"
-
-      - name: Print multiple lines
+      - name: Uses workflow + job env
         run: |
-          echo "This step runs several shell commands."
-          echo "Today's runner is: $RUNNER_OS"
-          echo "The repository is: $GITHUB_REPOSITORY"
+          echo "my name is = $NAME"
+
+  job2:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Uses workflow + job env
+        run: |
+          echo "my name is = $NAME"
+
+  job3:
+    runs-on: ubuntu-latest
+    env:
+      NAME: Munna
+    steps:
+      - name: Uses workflow + job env
+        env:
+          NAME: Cloud Teacher
+        run: |
+          echo "my name is = $NAME"   
